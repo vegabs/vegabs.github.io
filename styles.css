@@ -2369,6 +2369,18 @@ body.projects-page {
   height: auto;
 }
 
+.about-page .about-map-figure .about-map-night {
+  display: none;
+}
+
+.dark-mode .about-page .about-map-figure .about-map-day {
+  display: none;
+}
+
+.dark-mode .about-page .about-map-figure .about-map-night {
+  display: block;
+}
+
 .about-page .about-map-marker {
   position: absolute;
   left: var(--marker-x);
@@ -2384,6 +2396,11 @@ body.projects-page {
   background: #e53935;
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.48);
   cursor: pointer;
+}
+
+.dark-mode .about-page .about-map-marker {
+  left: var(--night-marker-x, var(--marker-x));
+  top: var(--night-marker-y, var(--marker-y));
 }
 
 .about-page .about-map-marker::after {

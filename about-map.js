@@ -101,4 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", positionBoardingPass);
+
+    const themeObserver = new MutationObserver(() => requestAnimationFrame(positionBoardingPass));
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 });
