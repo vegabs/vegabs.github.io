@@ -23,29 +23,40 @@
         <header class="about-introduction">
         <h1 id="about-me">Hey, I'm Gabriela Vega.</h1>
 
-        <p class="about-mission">I look to improve human wellbeing and experience through augmentation technologies
+        <p class="about-mission">I am interested in human-computer interaction, wearables, haptics, IoT, human wellbeing, AI companions, and AI alignment. I look to improve human wellbeing and experience through augmentation technologies
             <span class="hero-technologies">(wearables, AI companions, AR, haptics, tangibles, and slow tech)</span>
-            that respect user agency and foster reflection.</p>
+            that respect user agency and foster reflection. I have previously worked in industry as an AI Engineer
+            specializing in computer vision solutions for Edge devices.</p>
+        <p class="map-introduction">Explore the map below to see the places where I have studied, worked, and
+            collaborated.</p>
 
-        <p>Currently, I am a Master's student in Media Informatics at Saarland University in Germany. I recently joined the <a href="https://ahlab.org" target="_blank" rel="noopener noreferrer">Augmented Human Lab</a> at the National University of Singapore (NUS) as a visiting researcher to work on my master thesis advised by <a href="https://www.nus.edu.sg/" target="_blank" rel="noopener noreferrer">Prof. Suranga Nanayakkara</a> on AI Companions for wearable interfaces.</p>
+        <figure class="about-map-figure">
+            <img src="image/img_map.png" alt="Illustrated world map with markers for Ottawa, UC Davis, Machu Picchu, MPI Informatics, Saarland University, Singapore, and Okinawa" loading="lazy">
+            <button class="about-map-marker" type="button" style="--marker-x: 16.8%; --marker-y: 36.1%" data-location="ottawa" aria-label="Ottawa, Canada" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker" type="button" style="--marker-x: 14.8%; --marker-y: 48.4%" data-location="davis" aria-label="UC Davis, California" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker" type="button" style="--marker-x: 23.1%; --marker-y: 66.4%" data-location="peru" aria-label="Peruvian University of Applied Sciences, Peru" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker" type="button" style="--marker-x: 51.6%; --marker-y: 39.4%" data-location="mpi" aria-label="Max Planck Institute for Informatics, Germany" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker" type="button" style="--marker-x: 58%; --marker-y: 40.6%" data-location="saarland" aria-label="Saarland University, Germany" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker current-location" type="button" style="--marker-x: 76.6%; --marker-y: 64.8%" data-location="singapore" aria-label="Currently based in Singapore" aria-expanded="false" aria-controls="map-boarding-pass"></button>
+            <button class="about-map-marker" type="button" style="--marker-x: 85.5%; --marker-y: 48.9%" data-location="okinawa" aria-label="Okinawa, Japan" aria-expanded="false" aria-controls="map-boarding-pass"></button>
 
-        <p>Previously, I was a research assistant at the <a href="https://www.mpi-inf.mpg.de/departments/sensorimotor-interaction"
-                target="_blank">Sensorimotor Interaction Group</a> at the Max Planck Institute for Informatics,
-            where I worked with <a href="https://www.mpi-inf.mpg.de/pastrohm" target="_blank">Dr. Paul
-                Strohmeier</a> on human augmentation, haptics, and wearables.</p>
+            <aside class="boarding-pass" id="map-boarding-pass" role="dialog" aria-labelledby="boarding-pass-heading" hidden>
+                <div class="boarding-pass-main">
+                    <h2 class="boarding-pass-label" id="boarding-pass-heading">BOARDING PASS</h2>
+                    <p class="boarding-pass-place" data-field="place"></p>
+                    <button class="boarding-pass-close" type="button" aria-label="Close boarding pass">×</button>
+                    <dl class="boarding-pass-fields">
+                        <div class="boarding-pass-field"><dt>Institution</dt><dd data-field="institution"></dd></div>
+                        <div class="boarding-pass-field"><dt>Lab</dt><dd data-field="lab"></dd></div>
+                        <div class="boarding-pass-field"><dt>Date</dt><dd data-field="date"></dd></div>
+                        <div class="boarding-pass-field boarding-pass-description"><dt>Description</dt><dd data-field="description"></dd></div>
+                    </dl>
+                </div>
+                <div class="boarding-pass-stub" aria-hidden="true"></div>
+            </aside>
+        </figure>
 
-
-        <p>Also, I collaborated with Dr. Shunichi Kasahara at the <a href="https://shunichikasahara.com/"
-                target="_blank">Cybernetic Humanity Studio</a> at Sony CSL/OIST in Japan, with Prof. Audrey Girouard
-            and Prof. Karen Cochrane at the <a href="https://cil.csit.carleton.ca/" target="_blank">Creative
-                Interactions Lab</a> at Carleton University in Canada, and with Prof. Katia Vega at the <a
-                href="https://www.katiavega.org/" target="_blank">Interactive Organisms Lab</a> at UC Davis. I
-            hold a bachelor's degree in Electrical Engineering from the Peruvian University of Applied Sciences
-            (UPC), where I worked on IoT and Edge AI for agriculture. I have previously worked in industry as AI
-            Engineer specializing in computer vision solutions for Edge devices.</p>
-
-        <p>I am interested in human-computer interaction, wearables, haptics, IoT, human wellbeing, AI companions,
-            and AI alignment. Feel free to reach out if you're interested in projects or collaborations.</p>
+        <p>Feel free to reach out if you're interested in projects or collaborations.</p>
 
         <div class="hero-links">
             <a href="mailto:gabriela@latinxinai.org">Email ↗</a>
@@ -126,6 +137,7 @@
 
     </main>
 
+    <script src="about-map.js"></script>
     <script src="publications.js"></script>
     <script src="theme.js"></script>
       </div>

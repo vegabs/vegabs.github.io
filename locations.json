@@ -1,0 +1,51 @@
+{
+  "ottawa": {
+    "place": "Ottawa, Canada",
+    "institution": "Carleton University",
+    "lab": "Creative Interactions Lab",
+    "date": "2023",
+    "description": "Collaborated with Prof. Audrey Girouard and Prof. Karen Cochrane (now at UWaterloo)."
+  },
+  "davis": {
+    "place": "Davis, California, USA",
+    "institution": "University of California, Davis",
+    "lab": "Interactive Organisms Lab",
+    "date": "2022",
+    "description": "Collaborated with Prof. Katia Vega on animal-computer interaction and wearable interfaces for animals."
+  },
+  "peru": {
+    "place": "Peru",
+    "institution": "Peruvian University of Applied Sciences (UPC)",
+    "lab": "",
+    "date": "2021",
+    "description": "Earned a bachelor’s degree in Electrical Engineering and worked on IoT and Edge AI for agriculture."
+  },
+  "mpi": {
+    "place": "Saarbrücken, Germany",
+    "institution": "Max Planck Institute for Informatics",
+    "lab": "Sensorimotor Interaction Group",
+    "date": "since 2022",
+    "description": "Research assistant working on human augmentation, haptics, and wearables with Dr. Paul Strohmeier."
+  },
+  "saarland": {
+    "place": "Saarbrücken, Germany",
+    "institution": "Saarland University",
+    "lab": "",
+    "date": "2024",
+    "description": "Master’s student in Media Informatics."
+  },
+  "singapore": {
+    "place": "Singapore",
+    "institution": "National University of Singapore (NUS)",
+    "lab": "Augmented Human Lab",
+    "date": "2026",
+    "description": "Visiting researcher working on a master’s thesis about AI companions for wearable interfaces, advised by Prof. Suranga Nanayakkara."
+  },
+  "okinawa": {
+    "place": "Okinawa, Japan",
+    "institution": "Okinawa Institute of Science and Technology (OIST) / Sony Computer Science Laboratories (Sony CSL)",
+    "lab": "Cybernetic Humanity Studio",
+    "date": "2025",
+    "description": "Collaborated with Dr. Shunichi Kasahara on robotic interfaces to speed up human actions."
+  }
+}

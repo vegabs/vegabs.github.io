@@ -2354,17 +2354,251 @@ body.projects-page {
   letter-spacing: -0.035em;
 }
 
+.about-page .about-map-figure {
+  position: relative;
+  left: 50%;
+  width: min(862px, 110%);
+  max-width: none;
+  margin: 0 0 1.2rem;
+  transform: translateX(-50%);
+}
+
+.about-page .about-map-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-page .about-map-marker {
+  position: absolute;
+  left: var(--marker-x);
+  top: var(--marker-y);
+  z-index: 1;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e53935;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+}
+
+.about-page .about-map-marker::after {
+  display: none;
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #e53935;
+  border-radius: inherit;
+  content: "";
+}
+
+.about-page .about-map-marker.current-location {
+  width: 17px;
+  height: 17px;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #e53935,
+    0 1px 5px rgba(0, 0, 0, 0.48);
+}
+
+.about-page .about-map-marker.current-location::after {
+  display: block;
+  animation: about-map-pulse 2s ease-out infinite;
+}
+
+.about-page .about-map-marker.is-active {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #e53935,
+    0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.about-page .about-map-marker:focus-visible,
+.about-page .boarding-pass-close:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 4px;
+}
+
+.about-page .boarding-pass {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.8rem;
+  width: min(18rem, calc(100% - 1.25rem));
+  min-height: 9rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.97);
+  color: #111;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  animation: boarding-pass-enter 180ms ease-out both;
+}
+
+.about-page .boarding-pass[hidden] {
+  display: none;
+}
+
+.about-page .boarding-pass-main {
+  position: relative;
+  min-height: 9rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.about-page .boarding-pass-label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.about-page .boarding-pass-place {
+  margin: 0.25rem 1.4rem 0 0;
+  color: #666;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.about-page .boarding-pass-fields {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+}
+
+.about-page .boarding-pass-field dt {
+  color: #656565;
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.about-page .boarding-pass-field dd {
+  margin: 0.08rem 1.2rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.about-page .boarding-pass-close {
+  position: absolute;
+  top: 0.42rem;
+  right: 0.42rem;
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.about-page .boarding-pass-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.about-page .boarding-pass-stub {
+  margin: 0.65rem 0;
+  border-left: 1px dashed rgba(0, 0, 0, 0.4);
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 4px,
+    rgba(0, 0, 0, 0.68) 4px 5px,
+    transparent 5px 8px
+  );
+}
+
+.dark-mode .about-page .boarding-pass {
+  background: rgba(18, 18, 18, 0.97);
+  color: #f5f5f5;
+}
+
+.dark-mode .about-page .boarding-pass-close {
+  color: #f5f5f5;
+}
+
+.dark-mode .about-page .boarding-pass-place {
+  color: #aaa;
+}
+
+.dark-mode .about-page .boarding-pass-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .about-page .boarding-pass-stub {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 4px,
+    rgba(255, 255, 255, 0.74) 4px 5px,
+    transparent 5px 8px
+  );
+}
+
+.dark-mode .about-page .boarding-pass-field dt {
+  color: #aaa;
+}
+
+@keyframes boarding-pass-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .boarding-pass {
+    animation: none;
+  }
+}
+
+@keyframes about-map-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .about-map-marker::after {
+    animation: none;
+  }
+}
+
 .about-page .about-introduction p {
   max-width: 720px;
   margin: 0 0 1rem;
-  font-size: 0.92rem;
-  line-height: 1.85;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.7;
 }
 
 .about-page .about-introduction .about-mission {
   margin-bottom: 1.2rem;
   color: var(--text-main);
-  font-size: 1.02rem;
+  font-size: 0.8rem;
   line-height: 1.7;
 }
 
