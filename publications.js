@@ -23,49 +23,45 @@ document.addEventListener("DOMContentLoaded", () => {
                         return escaped.innerHTML.replace(/Gabriela Vega/g, "<strong>Gabriela Vega</strong>");
                     };
 
-                    const title = document.createElement("div");
-                    title.className = "pub-title";
-                    title.innerHTML = renderWithBoldName(item.title);
-
                     if (showImage) {
-                        article.appendChild(title);
-                    }
+                        article.dataset.projectUrl = item.url || "";
+                        article.dataset.projectTitle = item.title || "Project";
+                        article.dataset.projectDescription = item.description || "";
 
-                    if (showImage && item.image) {
                         const img = document.createElement("img");
-                        img.src = item.image;
-                        img.alt = item.title;
+                        img.src = item.image || "";
+                        img.alt = item.title ? `Image for ${item.title}` : "Project image";
                         img.className = "pub-image";
                         article.appendChild(img);
-                    }
-
-                    const content = document.createElement("div");
-                    content.className = "pub-content";
-
-                    if (!showImage) {
+                    } else {
+                        const title = document.createElement("div");
+                        title.className = "pub-title";
+                        title.innerHTML = renderWithBoldName(item.title);
+                        const content = document.createElement("div");
+                        content.className = "pub-content";
                         content.appendChild(title);
+
+                        if (item.description) {
+                            const description = document.createElement("p");
+                            description.className = "project-description";
+                            description.textContent = item.description;
+                            content.appendChild(description);
+                        }
+
+                        const venueText = item["venue published"] || item.venue_published || "";
+                        if (item.url) {
+                            const link = document.createElement("a");
+                            link.className = "publication-link";
+                            link.href = item.url;
+                            link.target = "_blank";
+                            link.rel = "noreferrer noopener";
+                            link.innerHTML = `${renderWithBoldName(venueText)} <span aria-hidden="true">↗</span>`;
+                            content.appendChild(link);
+                        }
+
+                        article.appendChild(content);
                     }
 
-                    if (item.description) {
-                        const description = document.createElement("p");
-                        description.className = "project-description";
-                        description.textContent = item.description;
-                        content.appendChild(description);
-                    }
-
-                    const venueText = item["venue published"] || item.venue_published || "";
-
-                    if (item.url) {
-                        const link = document.createElement("a");
-                        link.className = "publication-link";
-                        link.href = item.url;
-                        link.target = "_blank";
-                        link.rel = "noreferrer noopener";
-                        link.innerHTML = `${renderWithBoldName(venueText)} <span aria-hidden="true">↗</span>`;
-                        content.appendChild(link);
-                    }
-
-                    article.appendChild(content);
                     container.appendChild(article);
                 });
             })
@@ -83,48 +79,54 @@ document.addEventListener("DOMContentLoaded", () => {
         Promise.all([projectRequest, otherProjectsRequest]).then(() => {
             const track = projectGallery.querySelector(".project-track");
             const cards = Array.from(track.querySelectorAll(".project-card"));
-            const previousButton = projectGallery.querySelector(".gallery-nav-previous");
-            const nextButton = projectGallery.querySelector(".gallery-nav-next");
-            const mobileLayout = window.matchMedia("(max-width: 900px)");
+            const previousButton = document.querySelector(".gallery-nav-previous");
+            const nextButton = document.querySelector(".gallery-nav-next");
+            const projectUrl = document.querySelector(".project-url");
+            const projectTitle = document.querySelector("#active-project-title");
+            const projectDescription = document.querySelector("#active-project-description");
+            const projectPaper = document.querySelector(".project-paper");
+            const galleryControls = document.querySelector(".gallery-controls");
             let currentIndex = 0;
 
             if (!cards.length) {
                 previousButton.hidden = true;
                 nextButton.hidden = true;
+                projectUrl.hidden = true;
+                projectPaper.hidden = true;
+                galleryControls.hidden = true;
                 return;
             }
 
             const wrapIndex = (index) => (index + cards.length) % cards.length;
-            const updateGalleryLayout = () => {
-                const isList = mobileLayout.matches;
-                projectGallery.classList.toggle("is-list", isList);
-                previousButton.hidden = isList || cards.length < 2;
-                nextButton.hidden = isList || cards.length < 2;
+            const updateGalleryControls = () => {
+                previousButton.hidden = cards.length < 2;
+                nextButton.hidden = cards.length < 2;
                 cards.forEach((card, cardIndex) => {
-                    card.setAttribute("aria-hidden", String(!isList && cardIndex !== currentIndex));
+                    card.setAttribute("aria-hidden", String(cardIndex !== currentIndex));
                 });
+
+                const activeCard = cards[currentIndex];
+                const href = activeCard.dataset.projectUrl;
+                const hasProjectUrl = Boolean(href && href !== "#");
+                projectTitle.textContent = activeCard.dataset.projectTitle;
+                projectDescription.textContent = activeCard.dataset.projectDescription;
+                projectUrl.hidden = !hasProjectUrl;
+                galleryControls.classList.toggle("has-project-url", hasProjectUrl);
+                if (hasProjectUrl) {
+                    projectUrl.href = href;
+                    projectUrl.setAttribute("aria-label", `Visit ${activeCard.dataset.projectTitle}`);
+                }
             };
 
             const showProject = (index) => {
                 currentIndex = wrapIndex(index);
-                const previousIndex = wrapIndex(currentIndex - 1);
-                const nextIndex = wrapIndex(currentIndex + 1);
 
                 cards.forEach((card, cardIndex) => {
                     card.classList.toggle("is-current", cardIndex === currentIndex);
-                    card.classList.toggle(
-                        "is-previous",
-                        cards.length > 2 && cardIndex === previousIndex
-                    );
-                    card.classList.toggle(
-                        "is-next",
-                        cards.length > 1 && cardIndex === nextIndex
-                    );
                 });
-                updateGalleryLayout();
+                updateGalleryControls();
             };
 
-            mobileLayout.addEventListener("change", updateGalleryLayout);
             previousButton.addEventListener("click", () => showProject(currentIndex - 1));
             nextButton.addEventListener("click", () => showProject(currentIndex + 1));
             showProject(currentIndex);

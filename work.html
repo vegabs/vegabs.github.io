@@ -8,27 +8,53 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="work-page">
-    <nav class="top-nav home-nav">
-        <a href="index.html" aria-label="Home" title="Home">Home</a>
-        <a href="work.html">Work</a>
-        <a href="about.html">About</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-            <span class="theme-icon moon" aria-hidden="true">☾</span>
-            <span class="theme-icon sun" aria-hidden="true">☀</span>
-        </button>
-    </nav>
+<body class="work-page framed-page">
+    <div class="device-shell">
 
-    <div class="container work-container">
-        <div class="project-gallery" aria-label="Main projects">
-            <button class="gallery-nav gallery-nav-previous" type="button" aria-label="Previous project">←</button>
-            <div id="publications-list" class="project-track"></div>
-            <button class="gallery-nav gallery-nav-next" type="button" aria-label="Next project">→</button>
+        <div class="device-screen">
+
+            <div class="container">
+
+
+                <section class="project-paper" aria-live="polite" aria-label="Current project details">
+                    <span class="project-status">Now showing</span>
+                    <h1 class="pub-title" id="active-project-title"></h1>
+                    <p class="project-description" id="active-project-description"></p>
+                </section>
+
+
+                <div class="project-display-unit">
+                    <div class="device-screen">
+                        <div class="container work-container">
+                            <section class="project-gallery" aria-label="Featured project image">
+                                <div id="publications-list" class="project-track" aria-live="polite"></div>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="gallery-controls">
+                        <button class="gallery-nav gallery-nav-previous" type="button"
+                            aria-label="Previous project">←</button>
+                        <button class="gallery-nav gallery-nav-next" type="button" aria-label="Next project">→</button>
+                        <a class="project-url" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit
+                            project</a>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <script src="publications.js"></script>
-    <script src="theme.js"></script>
+        <div class="site-controls">
+            <nav class="top-nav home-nav" aria-label="Main navigation">
+                <a href="index.html" aria-label="Work" title="Work">Work</a>
+                <a href="about.html">About</a>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-icon moon" aria-hidden="true">☾</span>
+                <span class="theme-icon sun" aria-hidden="true">☀</span>
+            </button>
+        </div>
+        <script src="publications.js"></script>
+        <script src="theme.js"></script>
+    </div>
 </body>
 
 </html>

@@ -23,9 +23,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const contactButton = document.querySelector("#contact-button");
-    const contactStatus = document.querySelector("#contact-status");
-    if (contactButton && contactStatus) {
+    const contactLabel = document.querySelector("#contact-label-text");
+    if (contactButton && contactLabel) {
         const email = "gabriela@latinxinai.org";
+        let resetLabelTimer;
+
+        const showLabel = (message, accessibleMessage) => {
+            contactLabel.textContent = message;
+            contactButton.setAttribute("aria-label", accessibleMessage);
+            window.clearTimeout(resetLabelTimer);
+            resetLabelTimer = window.setTimeout(() => {
+                contactLabel.textContent = "CONTACT ME";
+                contactButton.setAttribute("aria-label", "Copy Gabriela's email address");
+            }, 2500);
+        };
 
         contactButton.addEventListener("click", async () => {
             try {
@@ -39,16 +50,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     textArea.style.opacity = "0";
                     document.body.appendChild(textArea);
                     textArea.select();
-                    document.execCommand("copy");
+                    const copied = document.execCommand("copy");
                     textArea.remove();
+                    if (!copied) {
+                        throw new Error("Clipboard copy was unsuccessful");
+                    }
                 }
 
-                contactStatus.textContent = "Email copied 👽";
-                window.setTimeout(() => {
-                    contactStatus.textContent = "";
-                }, 2000);
-            } catch (error) {
-                contactStatus.textContent = email;
+                showLabel("EMAIL COPIED", "Email copied to clipboard");
+            } catch {
+                showLabel("COPY FAILED", "Could not copy email address");
             }
         });
     }

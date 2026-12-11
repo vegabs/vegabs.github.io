@@ -1,42 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Gabriela Vega</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected human-computer interaction and wearable technology projects by Gabriela Vega.">
+  <title>Projects | Gabriela Vega</title>
+  <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="image/philosopher.png" type="image/png">
 </head>
 
-<body class="home-page">
-  <nav class="top-nav home-nav">
-    <a href="index.html" aria-label="Home" title="Home">Home</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
+<body class="projects-page framed-page">
+  <main id="projects" class="project-showcase" aria-label="Selected projects">
+    <div id="project-list" class="project-list" aria-live="polite"></div>
+    <noscript><p class="project-message">Enable JavaScript to view the project gallery.</p></noscript>
+  </main>
+
+  <div class="site-controls">
+    <nav class="top-nav home-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+    </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
       <span class="theme-icon moon" aria-hidden="true">☾</span>
       <span class="theme-icon sun" aria-hidden="true">☀</span>
     </button>
-  </nav>
+  </div>
 
-  <header id="home" class="fullpage-hero">
-    <div class="hero-inner">
-      <h1>Hey, I'm Gabriela Vega. I look for improve human wellbeing and experience through augmentation technologies
-        <span class="hero-technologies">(wearables, AI companions, AR, haptics, tangibles, and slow tech)</span>
-        that respect user agency and foster reflection.
-      </h1>
-
-      <div class="contact-action">
-        <button id="contact-button" type="button">Contact Me ↗</button>
-        <span id="contact-status" role="status" aria-live="polite"></span>
-      </div>
-
-    </div>
-  </header>
-
+  <script src="projects.js"></script>
+  <script src="theme.js"></script>
 </body>
-
-<script src="theme.js"></script>
 
 </html>
